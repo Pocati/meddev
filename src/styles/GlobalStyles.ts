@@ -8,10 +8,11 @@ export const GlobalStyles = createGlobalStyle`
   }
 
   body {
-    font-family: ${props => props.theme.fonts.main};
-    background-color: ${props => props.theme.colors.background};
-    color: ${props => props.theme.colors.text};
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: ${props => props.theme?.colors?.background || '#f0f2f5'};
+    color: ${props => props.theme?.colors?.secondary || '#0f172a'}; /* 'secondary' substitui o 'text' antigo */
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
 
   a {

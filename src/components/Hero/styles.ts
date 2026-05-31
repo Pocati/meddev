@@ -1,6 +1,5 @@
 import styled, { keyframes } from 'styled-components';
 
-// Animação suave para fazer o card flutuante se mover para cima e para baixo
 const float = keyframes`
   0% { transform: translateY(0px); }
   50% { transform: translateY(-10px); }
@@ -62,7 +61,7 @@ export const HeroCTA = styled.button`
   transition: all 0.3s ease;
 
   &:hover {
-    background-color: ${props => props.theme.colors.primaryHover};
+    background-color: ${props => props.theme.colors.primary};
     transform: translateY(-2px);
     box-shadow: 0 15px 25px rgba(0, 112, 243, 0.3);
   }
