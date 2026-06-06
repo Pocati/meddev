@@ -1,5 +1,5 @@
 import 'styled-components';
-import { theme } from './Theme';
+import { theme } from './theme';
 
 // Criamos um tipo baseado no nosso objeto de tema real
 type ThemeType = typeof theme;

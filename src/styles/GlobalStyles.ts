@@ -8,9 +8,9 @@ export const GlobalStyles = createGlobalStyle`
   }
 
   body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    background-color: ${props => props.theme?.colors?.background || '#f0f2f5'};
-    color: ${props => props.theme?.colors?.secondary || '#0f172a'}; /* 'secondary' substitui o 'text' antigo */
+    font-family: ${props => (props as any).meuTema?.fonts?.main || 'sans-serif'};
+    background-color: ${props => (props as any).meuTema?.colors?.background || '#F2F2F2'};
+    color: ${props => (props as any).meuTema?.colors?.text || '#132F55'};
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }

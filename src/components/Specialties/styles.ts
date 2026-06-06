@@ -2,7 +2,7 @@ import styled from 'styled-components';
 
 export const SpecialtiesSection = styled.section`
   padding: 5rem 10%;
-  background-color: ${props => props.theme?.colors?.white || '#ffffff'};
+  background-color: #dbdbdb;
 
   @media (max-width: ${props => props.theme?.breakpoints?.mobile || '768px'}) {
     padding: 3rem 5%;

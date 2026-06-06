@@ -6,8 +6,10 @@ import {
     RightSide,
     LoginForm,
     InputGroup,
-    ErrorMessage
+    ErrorMessage,
+    AbaBotao
 } from './styles';
+import { Navbar } from '../../components/Navbar';
 
 export const Login: React.FC = () => {
     const navigate = useNavigate();
@@ -26,7 +28,6 @@ export const Login: React.FC = () => {
         }
 
         if (tipoUsuario === 'medico') {
-            // Credenciais simuladas para o Médico
             if (email === 'medico@med.com' && senha === '123456') {
                 localStorage.setItem(
                     '@medAgende:usuarioLogado',
@@ -37,7 +38,6 @@ export const Login: React.FC = () => {
                 setErro('Credenciais de médico incorretas. Use medico@med.com e 123456.');
             }
         } else {
-            // Fluxo do Paciente
             if (senha.length < 6) {
                 setErro('A senha deve ter pelo menos 6 caracteres.');
                 return;
@@ -55,86 +55,76 @@ export const Login: React.FC = () => {
     };
 
     return (
-        <LoginContainer>
-            <LeftSide>
-                <div className="overlay">
-                    <h1>Med<span>Agende</span></h1>
-                    <p>Sua saúde em dia com apenas alguns cliques.</p>
-                </div>
-            </LeftSide>
-
-            <RightSide>
-                <LoginForm onSubmit={handleLogin}>
-                    <h2>Acessar Painel</h2>
-                    <p>Selecione seu perfil de acesso</p>
-
-                    <div style={{ display: 'flex', gap: '1rem', margin: '1rem 0 1.5rem 0' }}>
-                        <button
-                            type="button"
-                            onClick={() => setTipoUsuario('paciente')}
-                            style={{
-                                flex: 1,
-                                padding: '0.6rem',
-                                borderBottom: tipoUsuario === 'paciente' ? '2px solid #0070f3' : '2px solid transparent',
-                                color: tipoUsuario === 'paciente' ? '#0070f3' : '#666',
-                                background: 'none',
-                                fontWeight: tipoUsuario === 'paciente' ? '600' : '400',
-                                cursor: 'pointer'
-                            }}
-                        >
-                            Sou Paciente
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => setTipoUsuario('medico')}
-                            style={{
-                                flex: 1,
-                                padding: '0.6rem',
-                                borderBottom: tipoUsuario === 'medico' ? '2px solid #0070f3' : '2px solid transparent',
-                                color: tipoUsuario === 'medico' ? '#0070f3' : '#666',
-                                background: 'none',
-                                fontWeight: tipoUsuario === 'medico' ? '600' : '400',
-                                cursor: 'pointer'
-                            }}
-                        >
-                            Sou Médico
-                        </button>
+        <>
+            <Navbar />
+            <LoginContainer>
+                <LeftSide>
+                    <div className="overlay">
+                        <h1>Med<span>Hub</span></h1>
+                        <p>Sua saúde em dia com apenas alguns cliques.</p>
                     </div>
+                </LeftSide>
 
-                    {erro && <ErrorMessage>{erro}</ErrorMessage>}
+                <RightSide>
+                    <LoginForm onSubmit={handleLogin}>
+                        <h2>Acessar Painel</h2>
+                        <p>Selecione seu perfil de acesso</p>
+                        <div className="abas-container">
+                            <AbaBotao
+                                type="button"
+                                $ativo={tipoUsuario === 'paciente'}
+                                onClick={() => setTipoUsuario('paciente')}
+                            >
+                                👤 Sou Paciente
+                            </AbaBotao>
+                            <AbaBotao
+                                type="button"
+                                $ativo={tipoUsuario === 'medico'}
+                                onClick={() => setTipoUsuario('medico')}
+                            >
+                                🩺 Sou Médico
+                            </AbaBotao>
+                        </div>
+                        <div className={`inputs-wrapper ${tipoUsuario === 'paciente' ? 'aba-paciente-ativa' : 'aba-medico-ativa'}`}>
 
-                    <InputGroup>
-                        <label>E-mail</label>
-                        <input
-                            type="email"
-                            placeholder={tipoUsuario === 'medico' ? 'medico@med.com' : 'seu@email.com'}
-                            value={email}
-                            onChange={e => setEmail(e.target.value)}
-                        />
-                    </InputGroup>
+                            {erro && <ErrorMessage>{erro}</ErrorMessage>}
 
-                    <InputGroup>
-                        <label>Senha</label>
-                        <input
-                            type="password"
-                            placeholder="••••••••"
-                            value={senha}
-                            onChange={e => setSenha(e.target.value)}
-                        />
-                    </InputGroup>
+                            <InputGroup>
+                                <label>E-mail</label>
+                                <input
+                                    type="email"
+                                    placeholder={tipoUsuario === 'medico' ? 'medico@med.com' : 'seu@email.com'}
+                                    value={email}
+                                    onChange={e => setEmail(e.target.value)}
+                                />
+                            </InputGroup>
 
-                    <button type="submit" className="login-button">
-                        Entrar como {tipoUsuario === 'paciente' ? 'Paciente' : 'Médico'}
-                    </button>
+                            <InputGroup>
+                                <label>Senha</label>
+                                <input
+                                    type="password"
+                                    placeholder="••••••••"
+                                    value={senha}
+                                    onChange={e => setSenha(e.target.value)}
+                                />
+                            </InputGroup>
 
-                    <div className="footer-links">
-                        {tipoUsuario === 'paciente' && (
-                            <Link to="/cadastro">Ainda não tem conta? Cadastre-se</Link>
-                        )}
-                        <Link to="/">Voltar para a Home</Link>
-                    </div>
-                </LoginForm>
-            </RightSide>
-        </LoginContainer>
+                            <button type="submit" className="login-button">
+                                Entrar como {tipoUsuario === 'paciente' ? 'Paciente' : 'Médico'}
+                            </button>
+
+                            <div className="footer-links">
+                                {tipoUsuario === 'paciente' || tipoUsuario === 'medico' ? (
+                                    <Link to="/cadastro">Ainda não tem conta? Cadastre-se</Link>
+                                ) : (
+                                    <Link to="/cadastro">Ainda não tem conta? Cadastre-se</Link>
+                                )}
+                                <Link to="/">Voltar para a Home</Link>
+                            </div>
+                        </div>
+                    </LoginForm>
+                </RightSide>
+            </LoginContainer>
+        </>
     );
 };
